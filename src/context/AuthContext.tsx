@@ -1,11 +1,12 @@
 
-import { createContext, useContext, useState } from "react";
+import { createContext, useContext, useState, useEffect } from "react";
 import type { ReactNode } from "react";
 import type { UsuarioAuth } from "../types/Auth";
 
 interface AuthContextType {
     usuario: UsuarioAuth | null;
     token: string | null;
+    comprobando: boolean;
     iniciarSesion: (usuario: UsuarioAuth, token: string) => void;
     cerrarSesion: () => void;
 }
@@ -14,7 +15,6 @@ const AuthContext = createContext<AuthContextType | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
 
-    // Recuperar usuario y token al cargar la aplicación
     const [usuario, setUsuario] = useState<UsuarioAuth | null>(() => {
         const usuarioGuardado = localStorage.getItem("usuario");
 
@@ -32,7 +32,49 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         () => localStorage.getItem("token")
     );
 
-    // Guardar los datos al iniciar sesión
+    const [comprobando, setComprobando] = useState(true);
+
+    // Comprobar si el token sigue siendo válido
+    useEffect(() => {
+        async function comprobarSesion() {
+            if (!token) {
+                setUsuario(null);
+                setComprobando(false);
+                return;
+            }
+
+            try {
+                const response = await fetch("/api/auth/profile", {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error("Sesión no válida");
+                }
+
+                const datos = await response.json();
+
+                setUsuario(datos.usuario);
+                localStorage.setItem(
+                    "usuario",
+                    JSON.stringify(datos.usuario)
+                );
+
+            } catch {
+                localStorage.removeItem("usuario");
+                localStorage.removeItem("token");
+                setUsuario(null);
+                setToken(null);
+            } finally {
+                setComprobando(false);
+            }
+        }
+
+        comprobarSesion();
+    }, [token]);
+
     function iniciarSesion(usuario: UsuarioAuth, token: string) {
         localStorage.setItem("usuario", JSON.stringify(usuario));
         localStorage.setItem("token", token);
@@ -41,7 +83,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setToken(token);
     }
 
-    // Eliminar los datos al cerrar sesión
     function cerrarSesion() {
         localStorage.removeItem("usuario");
         localStorage.removeItem("token");
@@ -55,6 +96,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             value={{
                 usuario,
                 token,
+                comprobando,
                 iniciarSesion,
                 cerrarSesion
             }}

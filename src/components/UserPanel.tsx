@@ -37,30 +37,46 @@ const BotonCerrar = styled.button`
 `;
 
 export function UserPanel() {
-    const { usuario, cerrarSesion } = useAuth();
+    const { usuario, cerrarSesion, token } = useAuth();
     const navigate = useNavigate();
 
-    function handleLogout() {
-        cerrarSesion();
-        navigate("/");
+    async function handleLogout() {
+        try {
+            const response = await fetch("/api/auth/logout", {
+                method: "POST",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            });
+
+            if (response.ok) {
+                cerrarSesion();
+                navigate("/");
+            }else {
+            console.error("El servidor no pudo cerrar la sesión");
+        }
+
+    } catch (error) {
+        console.error("Error al cerrar sesión:", error);
     }
+}
 
-    if (!usuario) return null;
+if (!usuario) return null;
 
-    return (
-        <Contenedor>
-            <Avatar
-                src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
-                alt="Foto de perfil"
-            />
+return (
+    <Contenedor>
+        <Avatar
+            src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
+            alt="Foto de perfil"
+        />
 
-            <NombreUsuario>
-                {usuario.username}
-            </NombreUsuario>
+        <NombreUsuario>
+            {usuario.username}
+        </NombreUsuario>
 
-            <BotonCerrar onClick={handleLogout}>
-                Cerrar sesión
-            </BotonCerrar>
-        </Contenedor>
-    );
+        <BotonCerrar onClick={handleLogout}>
+            Cerrar sesión
+        </BotonCerrar>
+    </Contenedor>
+);
 }

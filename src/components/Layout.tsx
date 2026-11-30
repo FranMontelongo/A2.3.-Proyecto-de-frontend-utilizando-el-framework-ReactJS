@@ -79,6 +79,12 @@ export function Layout() {
                     <Enlace to="/">Inicio</Enlace>
                     <Enlace to="/personajes">Personajes</Enlace>
 
+                    {usuario?.rol === "admin" && (
+                        <Enlace to="/personajes/nuevo">
+                            Crear personaje
+                        </Enlace>
+                    )}
+
                     <ZonaUsuario>
                         {usuario ? (
                             <UserPanel />

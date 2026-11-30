@@ -1,8 +1,12 @@
 
+import { useNavigate } from "react-router-dom";
 import { usePersonajes } from "../hooks/usePersonajes";
+import { useAuth } from "../context/AuthContext";
 
 export function Personajes() {
     const { personajes, cargando, error } = usePersonajes();
+    const { usuario } = useAuth();
+    const navigate = useNavigate();
 
     if (cargando) {
         return <p>Cargando personajes...</p>;
@@ -24,6 +28,17 @@ export function Personajes() {
                     <p>Especie: {personaje.especie}</p>
                     <p>Afiliación: {personaje.afiliacion}</p>
                     <p>Rol: {personaje.rol}</p>
+
+                    {usuario?.rol === "admin" && (
+                        <button
+                            type="button"
+                            onClick={() =>
+                                navigate(`/personajes/editar/${personaje._id}`)
+                            }
+                        >
+                            Editar
+                        </button>
+                    )}
                 </div>
             ))}
         </div>
