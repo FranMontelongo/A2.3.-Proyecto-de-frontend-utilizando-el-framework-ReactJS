@@ -1,4 +1,3 @@
-
 import styled from "@emotion/styled";
 import { Link, Outlet } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
@@ -80,9 +79,19 @@ export function Layout() {
                     <Enlace to="/personajes">Personajes</Enlace>
 
                     {usuario?.rol === "admin" && (
-                        <Enlace to="/personajes/nuevo">
-                            Crear personaje
-                        </Enlace>
+                        <>
+                            <Enlace to="/personajes/nuevo">
+                                Crear personaje
+                            </Enlace>
+
+                            <Enlace to="/usuarios">
+                                Usuarios
+                            </Enlace>
+
+                            <Enlace to="/usuarios/nuevo">
+                                Crear usuario
+                            </Enlace>
+                        </>
                     )}
 
                     <ZonaUsuario>

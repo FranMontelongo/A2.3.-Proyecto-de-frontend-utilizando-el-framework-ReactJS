@@ -1,0 +1,77 @@
+
+.contenedor-usuarios {
+    width: 80%;
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+.contenedor-usuarios h1 {
+    text-align: center;
+    color: #ffe81f;
+    margin-bottom: 30px;
+}
+
+.fila-usuario {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.85);
+    border: 1px solid #ffe81f;
+    border-radius: 10px;
+    padding: 20px 25px;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.datos-usuario h3 {
+    color: #ffe81f;
+    margin-bottom: 8px;
+}
+
+.datos-usuario p {
+    margin: 5px 0;
+}
+
+.botones-usuario {
+    display: flex;
+    gap: 10px;
+}
+
+.botones-usuario button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.botones-usuario button:first-child {
+    background-color: #ffe81f;
+    color: black;
+}
+
+.botones-usuario button:last-child {
+    background-color: #d32f2f;
+    color: white;
+}
+
+.boton-crear-usuario {
+    display: block;
+    margin: 0 auto 30px;
+    padding: 13px 28px;
+    background-color: #ffe81f;
+    color: #000;
+    border: 2px solid #ffe81f;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.boton-crear-usuario:hover {
+    background-color: transparent;
+    color: #ffe81f;
+    box-shadow: 0 0 15px rgba(255, 232, 31, 0.4);
+    transform: translateY(-2px);
+}

@@ -2,8 +2,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
-import { AuthForm, GrupoFormulario } from "../components/AuthForm";
-import { peticionAPI } from "../services/api";
+import { GrupoFormulario } from "../styles/AuthForm.styles";import { peticionAPI } from "../services/api";
 import { useAuth } from "../context/AuthContext";
 import type { RespuestaLogin } from "../types/Auth";
 

@@ -3,39 +3,34 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 
+import { AuthForm } from "../components/AuthForm";
+
 import {
-    AuthForm,
     GrupoFormulario,
     TextoAlternativo,
     EnlaceAuth
-} from "../components/AuthForm";
+} from "../styles/AuthForm.styles";
 
 import { peticionAPI } from "../services/api";
 import { useAuth } from "../context/AuthContext";
 import type { RespuestaLogin } from "../types/Auth";
 
 export function Register() {
-
-    // Estados del formulario
     const [username, setUsername] = useState<string>("");
     const [email, setEmail] = useState<string>("");
     const [password, setPassword] = useState<string>("");
 
-    // Contexto de autenticación y navegación
     const { iniciarSesion } = useAuth();
     const navigate = useNavigate();
 
-    // Función para enviar el formulario
     const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
-        // Validar contraseña
         if (password.length < 6) {
             alert("La contraseña tiene que ser de mínimo 6 caracteres");
             return;
         }
 
-        // Validar nombre de usuario
         if (username.length < 3) {
             alert("El nombre de usuario tiene que ser de mínimo 3 caracteres");
             return;
@@ -48,8 +43,6 @@ export function Register() {
         };
 
         try {
-
-            // Registrar usuario
             await peticionAPI("/auth/registrar", {
                 method: "POST",
                 headers: {
@@ -58,7 +51,6 @@ export function Register() {
                 body: JSON.stringify(datosRegistro)
             });
 
-            // Iniciar sesión automáticamente
             const respuesta: RespuestaLogin = await peticionAPI(
                 "/auth/login",
                 {
@@ -73,10 +65,8 @@ export function Register() {
                 }
             );
 
-            // Guardar usuario y token en el contexto
             iniciarSesion(respuesta.usuario, respuesta.token);
 
-            // Redirigir a la página principal
             navigate("/");
 
         } catch (error) {

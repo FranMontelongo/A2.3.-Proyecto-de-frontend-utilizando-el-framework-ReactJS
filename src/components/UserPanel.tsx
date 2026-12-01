@@ -1,40 +1,13 @@
 
-import styled from "@emotion/styled";
 import { useAuth } from "../context/AuthContext";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
-const Contenedor = styled.div`
-    display: flex;
-    align-items: center;
-    gap: 12px;
-`;
-
-const Avatar = styled.img`
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    border: 2px solid #ffe81f;
-    object-fit: cover;
-`;
-
-const NombreUsuario = styled.span`
-    color: white;
-    font-weight: bold;
-`;
-
-const BotonCerrar = styled.button`
-    background: transparent;
-    border: 1px solid #ffe81f;
-    color: #ffe81f;
-    padding: 8px 12px;
-    border-radius: 6px;
-    cursor: pointer;
-
-    &:hover {
-        background: #ffe81f;
-        color: black;
-    }
-`;
+import {
+    ContenedorUsuario,
+    AvatarUsuario,
+    NombreUsuario,
+    BotonCerrar
+} from "../styles/UserPanel.styles";
 
 export function UserPanel() {
     const { usuario, cerrarSesion, token } = useAuth();
@@ -45,38 +18,48 @@ export function UserPanel() {
             const response = await fetch("/api/auth/logout", {
                 method: "POST",
                 headers: {
-                    "Authorization": `Bearer ${token}`
+                    Authorization: `Bearer ${token}`
                 }
             });
 
             if (response.ok) {
                 cerrarSesion();
                 navigate("/");
-            }else {
-            console.error("El servidor no pudo cerrar la sesión");
+            } else {
+                console.error("El servidor no pudo cerrar la sesión");
+            }
+        } catch (error) {
+            console.error("Error al cerrar sesión:", error);
         }
-
-    } catch (error) {
-        console.error("Error al cerrar sesión:", error);
     }
-}
 
-if (!usuario) return null;
+    if (!usuario) return null;
 
-return (
-    <Contenedor>
-        <Avatar
-            src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
-            alt="Foto de perfil"
-        />
+    return (
+        <ContenedorUsuario>
+            <Link
+                to="/perfil"
+                style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "10px",
+                    textDecoration: "none",
+                    cursor: "pointer"
+                }}
+            >
+                <AvatarUsuario
+                    src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
+                    alt="Foto de perfil"
+                />
 
-        <NombreUsuario>
-            {usuario.username}
-        </NombreUsuario>
+                <NombreUsuario>
+                    {usuario.username}
+                </NombreUsuario>
+            </Link>
 
-        <BotonCerrar onClick={handleLogout}>
-            Cerrar sesión
-        </BotonCerrar>
-    </Contenedor>
-);
+            <BotonCerrar onClick={handleLogout}>
+                Cerrar sesión
+            </BotonCerrar>
+        </ContenedorUsuario>
+    );
 }

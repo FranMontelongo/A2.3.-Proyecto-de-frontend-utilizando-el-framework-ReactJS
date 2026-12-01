@@ -69,6 +69,52 @@ p {
     font-size: 15px;
 }
 
+/* BOTONES DE LOS PERSONAJES */
+.botones-personaje {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.botones-personaje button {
+    padding: 9px 20px;
+    border: 2px solid transparent;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* EDITAR */
+.botones-personaje button:first-child {
+    background-color: #ffe81f;
+    color: black;
+    border-color: #ffe81f;
+}
+
+.botones-personaje button:first-child:hover {
+    background-color: transparent;
+    color: #ffe81f;
+    box-shadow: 0 0 12px rgba(255, 232, 31, 0.4);
+    transform: translateY(-2px);
+}
+
+/* ELIMINAR */
+.botones-personaje button:last-child {
+    background-color: #d32f2f;
+    color: white;
+    border-color: #d32f2f;
+}
+
+.botones-personaje button:last-child:hover {
+    background-color: transparent;
+    color: #ff4545;
+    box-shadow: 0 0 12px rgba(211, 47, 47, 0.4);
+    transform: translateY(-2px);
+}
+
 /* TABLET */
 @media (max-width: 768px) {
     .grid-personajes {
