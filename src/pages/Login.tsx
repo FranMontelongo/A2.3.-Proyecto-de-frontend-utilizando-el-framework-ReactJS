@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { GrupoFormulario } from "../styles/AuthForm.styles";import { peticionAPI } from "../services/api";
 import { useAuth } from "../context/AuthContext";
 import type { RespuestaLogin } from "../types/Auth";
+import { AuthForm } from "../components/AuthForm";
 
 export function Login() {
     const [email, setEmail] = useState<string>("");
